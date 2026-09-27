@@ -74,6 +74,12 @@ cd /path/to/Torinoko && .venv/bin/flask --app wsgi stats
 
 `--help` lists the options: `--days` for the recent period, `--json`, `--plain`, `--oneline` and `--watch`.
 
+To run it from anywhere as `torinoko-stats`, add this to `~/.bashrc` on the server:
+
+```
+torinoko-stats() { (cd /path/to/Torinoko && .venv/bin/flask --app wsgi stats "$@"); }
+```
+
 The log holds no slugs, note content or visitor details. Set `TRACK_STATS = False` in `config.py` to stop recording. Counting starts when tracking is turned on; there's no history from before that.
 
 
