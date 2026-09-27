@@ -27,4 +27,4 @@ This project takes most of it's inspiration from [Onetimesecret](https://onetime
 
 ## Deploying
 
-See [deploy/README.md](deploy/README.md) for example nginx and systemd files, and why rate limiting and security headers live in nginx.
+See [deploy/README.md](deploy/README.md) for example nginx and systemd files, why rate limiting and security headers live in nginx, and how to check usage stats.
