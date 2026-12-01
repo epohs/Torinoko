@@ -8,6 +8,10 @@ StartLimitIntervalSec=60
 StartLimitBurst=5
 
 [Service]
+# Gunicorn tells systemd when it's ready, so `systemctl restart`
+# waits for it instead of returning while nginx still gets 502s.
+Type=notify
+
 User=YOURUSERNAME
 Group=www-data
 
