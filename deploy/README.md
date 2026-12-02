@@ -89,6 +89,6 @@ The log holds no slugs, note content or visitor details. Set `TRACK_STATS = Fals
 
 ```
 git pull --ff-only
-uv sync --locked
+uv sync --locked --no-dev
 sudo systemctl restart torinoko
 ```
