@@ -16,3 +16,16 @@ dependencies = [
   "gunicorn>=26.2.0",
   "rich>=15.0.0,<16",
 ]
+
+[dependency-groups]
+dev = [
+  "ty>=1.0.0,<2",
+]
+
+
+# Type checking with ty (https://docs.astral.sh/ty/). Run: uv run ty check
+# Rules stay at ty's defaults, plus the stricter generic narrowing that
+# ty's guide for mypy and pyright users recommends. ty takes the Python
+# version from requires-python above.
+[tool.ty.analysis]
+strict-generic-narrowing = true

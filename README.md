@@ -23,6 +23,7 @@ This project takes most of it's inspiration from [Onetimesecret](https://onetime
 * Install dependencies `uv sync`.
 * Create config.py. Use config-sample.py as a guide.
 * Run the project in debug mode with `uv run flask --debug run`.
+* Check types with `uv run ty check`. `uv sync` installs [ty](https://docs.astral.sh/ty/) as a development tool.
 
 
 ## Deploying
