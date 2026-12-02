@@ -79,7 +79,7 @@ def create_app( config_class=Config ):
   @app.url_defaults
   def version_static_urls(endpoint, values):
 
-    if endpoint == 'static' and 'filename' in values:
+    if endpoint == 'static' and 'filename' in values and app.static_folder:
 
       file_path = os.path.join(app.static_folder, values['filename'])
 

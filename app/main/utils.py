@@ -2,7 +2,10 @@ import base64
 import string
 from datetime import datetime, timedelta, timezone
 from secrets import choice
+from typing import cast
 from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
+from sqlalchemy import Delete, Update
+from sqlalchemy.engine import CursorResult
 from sqlalchemy.exc import IntegrityError
 from app.ext import db
 
@@ -13,7 +16,7 @@ from app.ext import db
 
 
 
-def gen_fernet_key(secret:str, passphrase:str, salt:bytes) -> bytes:
+def gen_fernet_key(secret:str, passphrase:str | None, salt:bytes) -> bytes:
   """
   Derive the key used to encrypt a note from the app's secret, the
   optional passphrase, and the note's random salt.
@@ -44,6 +47,23 @@ def gen_slug(length:int) -> str:
   slug_chars = string.ascii_lowercase + string.ascii_uppercase + string.digits
 
   return ''.join( choice(slug_chars) for _ in range(length) )
+
+
+
+
+
+
+
+
+def rows_affected(statement:Update | Delete) -> int:
+  """
+  Run an UPDATE or DELETE and return how many rows it changed.
+
+  Session.execute is typed as returning a plain Result, but these
+  statements always give a CursorResult, which has the row count.
+  """
+
+  return cast( CursorResult, db.session.execute(statement) ).rowcount
 
 
 

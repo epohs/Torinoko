@@ -9,7 +9,7 @@ import json
 from dataclasses import asdict
 from datetime import datetime
 
-from rich.console import Group
+from rich.console import Group, RenderableType
 from rich.padding import Padding
 from rich.panel import Panel
 from rich.table import Table
@@ -37,7 +37,7 @@ def render_dashboard(stats:Stats) -> Group:
   The full Rich dashboard.
   """
 
-  sections = [ summary_panel(stats), Text() ]
+  sections:list[RenderableType] = [ summary_panel(stats), Text() ]
 
   if not stats.tracking:
 
@@ -384,10 +384,18 @@ def file_size(size:int | None) -> str:
 
     return '—'
 
-  for unit in ('bytes', 'KB', 'MB', 'GB'):
+  if size < 1024:
 
-    if size < 1024 or unit == 'GB':
+    return f'{size:,} bytes'
 
-      return f'{size:,} {unit}' if unit == 'bytes' else f'{size:,.1f} {unit}'
+  scaled = size / 1024
 
-    size /= 1024
+  for unit in ('KB', 'MB'):
+
+    if scaled < 1024:
+
+      return f'{scaled:,.1f} {unit}'
+
+    scaled /= 1024
+
+  return f'{scaled:,.1f} GB'

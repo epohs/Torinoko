@@ -4,7 +4,7 @@ from sqlalchemy import or_, delete, select, update
 from app.ext import db
 from app.main import bp
 from app.main.forms import NewNoteForm, ViewNoteForm
-from app.main.utils import get_good_slug, utc_now
+from app.main.utils import get_good_slug, rows_affected, utc_now
 from app.models.note import Note
 from app.models.note_event import NoteEvent
 
@@ -234,11 +234,11 @@ def view_note(slug):
       # can't squeeze in more guesses than MAX_BAD_VIEWS allows.
       # A successful view deletes the note, so the claimed attempt
       # only counts against bad passphrases.
-      attempt_claimed = db.session.execute(
+      attempt_claimed = rows_affected(
                           update(Note)
                           .where( Note.id == note_id, Note.bad_view_count < MAX_BAD_VIEWS )
                           .values( bad_view_count = Note.bad_view_count + 1 )
-                        ).rowcount
+                        )
       db.session.commit()
       
       if not attempt_claimed:
@@ -267,9 +267,9 @@ def view_note(slug):
         # delete a note while a correct passphrase is still being checked.
         NoteEvent.record('wrong_passphrase')
 
-        note_locked = db.session.execute(
+        note_locked = rows_affected(
                         delete(Note).where( Note.id == note_id, Note.bad_view_count >= MAX_BAD_VIEWS )
-                      ).rowcount
+                      )
 
         if note_locked:
 
@@ -284,9 +284,9 @@ def view_note(slug):
       # Delete the note before showing it, and only show it if this
       # request is the one that deleted it. Two requests racing each other
       # can both decrypt the note, but only one of them gets to see it.
-      note_deleted = db.session.execute(
+      note_deleted = rows_affected(
                        delete(Note).where( Note.id == note_id )
-                     ).rowcount
+                     )
 
       if note_deleted:
 
@@ -394,9 +394,9 @@ def purge_old_notes():
 
   for note_id, expires_at in expired_notes:
 
-    note_deleted = db.session.execute(
+    note_deleted = rows_affected(
                      delete(Note).where( Note.id == note_id )
-                   ).rowcount
+                   )
 
     if note_deleted:
 

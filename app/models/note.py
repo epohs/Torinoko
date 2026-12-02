@@ -52,7 +52,7 @@ class UTCDateTime(TypeDecorator):
 
 
 
-class Note(db.Model):
+class Note(db.Model):  # ty: ignore[unsupported-base]  Flask-SQLAlchemy builds db.Model at runtime
   """
   Define the database structure, and formatting rules for our notes.
   """

@@ -7,7 +7,7 @@ from app.models.note import UTCDateTime
 
 
 
-class NoteEvent(db.Model):
+class NoteEvent(db.Model):  # ty: ignore[unsupported-base]  Flask-SQLAlchemy builds db.Model at runtime
   """
   A record of something that happened to a note, kept for usage stats.
 
